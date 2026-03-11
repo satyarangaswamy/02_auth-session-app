@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>Admin Dashboard</h2>
+
+<a href="#" onclick="document.getElementById('logoutForm').submit(); return false;">Logout</a>
+<form id="logoutForm" th:action="@{/logout}" method="post" style="display:none;">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+</form>
+
+<script th:inline="javascript">
+    const token = /*[[${session.ACCESS_TOKEN}]]*/ null;
+    if (token) {
+        sessionStorage.setItem("AUTH_TOKEN", token);
+    }
+</script>
+</body>
+</html>
